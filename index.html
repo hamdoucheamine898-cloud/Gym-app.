@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#22c55e" />
+  <title>Gym-app — MVP</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141821;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #22c55e;
+      --border: #252b38;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .app { max-width: 720px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.25rem; color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h2 { font-size: 1.05rem; margin-bottom: 10px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    input { background: #0d1017; color: var(--text); width: 100%; }
+    button {
+      background: var(--accent);
+      color: #06210f;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    .habits { display: flex; flex-wrap: wrap; gap: 12px; }
+    .habit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .del {
+      background: #2b171b;
+      color: #fca5a5;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Gym-app</h1>
+        <small style="color: var(--muted);">AMINE HAMDOUCHE — نسخة تجريبية (MVP)</small>
+      </div>
+      <span class="pill">Offline Ready</span>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><strong id="totalSessions">0</strong><span style="color: var(--muted); font-size: 0.85rem;">جلسات</span></div>
+      <div class="stat"><strong id="maxWeight">0 kg</strong><span style="color: var(--muted); font-size: 0.85rem;">أعلى وزن</span></div>
+      <div class="stat"><strong id="habitsCount">0/3</strong><span style="color: var(--muted); font-size: 0.85rem;">عادات اليوم</span></div>
+    </section>
+
+    <section class="card">
+      <h2>عادات اليوم</h2>
+      <div class="habits">
+        <label class="habit"><input type="checkbox" data-habit="water" /> شرب الماء</label>
+        <label class="habit"><input type="checkbox" data-habit="sleep" /> نوم 7+ ساعات</label>
+        <label class="habit"><input type="checkbox" data-habit="nutrition" /> تغذية نظيفة</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>تسجيل تمرين</h2>
+      <form id="workoutForm">
+        <div class="form-grid">
+          <input type="text" id="exercise" placeholder="اسم التمرين (مثلاً Squat)" required />
+          <input type="number" id="weight" placeholder="الوزن (kg)" min="0" step="0.5" required />
+          <input type="number" id="reps" placeholder="التكرارات" min="1" required />
+          <input type="number" id="sets" placeholder="الجولات" min="1" value="3" required />
+        </div>
+        <button type="submit" style="width: 100%;">حفظ التمرين</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>سجل التمارين</h2>
+      <ul id="workoutList"></ul>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "gym_app_mvp_v1";
+    const today = new Date().toISOString().slice(0, 10);
+
+    const defaultState = {
+      workouts: [],
+      habitsByDate: { [today]: { water: false, sleep: false, nutrition: false } }
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultState;
+    if (!state.habitsByDate[today]) {
+      state.habitsByDate[today] = { water: false, sleep: false, nutrition: false };
+    }
+
+    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    const workoutForm = document.getElementById("workoutForm");
+    const workoutList = document.getElementById("workoutList");
+    const totalSessionsEl = document.getElementById("totalSessions");
+    const maxWeightEl = document.getElementById("maxWeight");
+    const habitsCountEl = document.getElementById("habitsCount");
+
+    function render() {
+      const workouts = state.workouts;
+      totalSessionsEl.textContent = workouts.length;
+      const maxW = workouts.reduce((m, w) => Math.max(m, Number(w.weight) || 0), 0);
+      maxWeightEl.textContent = `${maxW} kg`;
+
+      const todayHabits = state.habitsByDate[today];
+      const done = Object.values(todayHabits).filter(Boolean).length;
+      habitsCountEl.textContent = `${done}/3`;
+
+      document.querySelectorAll("[data-habit]").forEach((cb) => {
+        cb.checked = Boolean(todayHabits[cb.dataset.habit]);
+      });
+
+      workoutList.innerHTML = workouts.length
+        ? workouts.map((w) => `
+            <li>
+              <div>
+                <strong>${w.exercise}</strong>
+                <div style="color: var(--muted); font-size: 0.82rem;">
+                  ${w.weight} kg × ${w.reps} تكرار × ${w.sets} جولات · ${w.date}
+                </div>
+              </div>
+              <button class="del" onclick="removeWorkout('${w.id}')">حذف</button>
+            </li>
+          `).join("")
+        : `<li style="color: var(--muted); justify-content: center;">لا توجد تمارين مسجلة بعد.</li>`;
+    }
+
+    window.removeWorkout = (id) => {
+      state.workouts = state.workouts.filter((w) => w.id !== id);
+      save();
+      render();
+    };
+
+    workoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = {
+        id: String(Date.now()),
+        exercise: document.getElementById("exercise").value.trim(),
+        weight: Number(document.getElementById("weight").value),
+        reps: Number(document.getElementById("reps").value),
+        sets: Number(document.getElementById("sets").value),
+        date: today
+      };
+      if (!item.exercise) return;
+      state.workouts.unshift(item);
+      save();
+      render();
+      workoutForm.reset();
+      document.getElementById("sets").value = 3;
+    });
+
+    document.querySelectorAll("[data-habit]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.habitsByDate[today][cb.dataset.habit] = cb.checked;
+        save();
+        render();
+      });
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    render();
+  </script>
+</body>
+</html>

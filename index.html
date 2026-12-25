@@ -26,7 +26,6 @@
       overflow-x: hidden;
     }
 
-    /* خلفية متحركة واقعية */
     .gym-motion-bg {
       position: fixed;
       inset: 0;
@@ -60,7 +59,6 @@
       padding: 20px 14px 40px;
     }
 
-    /* الهيدر */
     header {
       display: flex;
       justify-content: space-between;
@@ -91,7 +89,6 @@
       white-space: nowrap;
     }
 
-    /* شريط صور التمارين المتحركة */
     .gym-reel {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -128,7 +125,6 @@
       background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
     }
 
-    /* البطاقات الزجاجية */
     .card {
       background: var(--card);
       backdrop-filter: blur(14px);
@@ -173,7 +169,6 @@
       margin-bottom: 12px;
     }
 
-    /* العادات */
     .habits {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -200,7 +195,6 @@
       cursor: pointer;
     }
 
-    /* نموذج التمرين */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -237,7 +231,6 @@
 
     .btn:active { transform: scale(0.98); }
 
-    /* سجل التمارين */
     .log-list { display: flex; flex-direction: column; gap: 8px; }
 
     .log-item {
@@ -294,6 +287,10 @@
       .habits, .gym-reel { grid-template-columns: 1fr; }
       .reel-card { height: 96px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gym-motion-bg img, .reel-card img { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -306,7 +303,7 @@
     <header>
       <div class="brand">
         <h1>Gym-app</h1>
-        <p>AMINE HAMDOUCHE — نسخة مطورة (MVP)</p>
+        <p>AMINE HAMDOUCHE — نسخة مطورة (MVP v2)</p>
       </div>
       <span class="badge">Offline Ready</span>
     </header>
@@ -384,8 +381,8 @@
   </main>
 
   <script>
-    const HABITS_KEY = 'gym_app_habits_v1';
-    const LOGS_KEY = 'gym_app_logs_v1';
+    const HABITS_KEY = 'gym_app_habits_v2';
+    const LOGS_KEY = 'gym_app_logs_v2';
 
     let habits = JSON.parse(localStorage.getItem(HABITS_KEY) || '{}');
     let logs = JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');

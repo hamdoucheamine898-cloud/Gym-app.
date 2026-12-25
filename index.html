@@ -3,247 +3,455 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#22c55e" />
-  <title>Gym-app — MVP</title>
-  <link rel="manifest" href="manifest.json" />
+  <title>Gym-app — AMINE HAMDOUCHE</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --card: #141821;
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
+      --bg: #070a08;
+      --card: rgba(15, 22, 18, 0.76);
+      --border: rgba(74, 222, 128, 0.24);
       --accent: #22c55e;
-      --border: #252b38;
+      --accent-dark: #16a34a;
+      --text: #f3f7f4;
+      --muted: #9fb0a5;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      min-height: 100vh;
       line-height: 1.5;
+      overflow-x: hidden;
     }
-    .app { max-width: 720px; margin: 0 auto; }
+
+    /* خلفية متحركة واقعية */
+    .gym-motion-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #060907;
+    }
+
+    .gym-motion-bg img {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      filter: brightness(0.38) contrast(1.1) saturate(1.15);
+      animation: gymPanZoom 20s ease-in-out infinite alternate;
+    }
+
+    .gym-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(34, 197, 94, 0.18), transparent 55%),
+        linear-gradient(180deg, rgba(6, 9, 7, 0.45) 0%, rgba(6, 9, 7, 0.94) 100%);
+    }
+
+    .container {
+      width: min(100%, 620px);
+      margin: 0 auto;
+      padding: 20px 14px 40px;
+    }
+
+    /* الهيدر */
     header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
     }
-    .pill {
-      background: rgba(34, 197, 94, 0.15);
+
+    .brand h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: rgba(34, 197, 94, 0.16);
       color: #86efac;
-      padding: 4px 10px;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
     }
-    .stats {
+
+    /* شريط صور التمارين المتحركة */
+    .gym-reel {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
-    .stat {
-      background: var(--card);
+
+    .reel-card {
+      position: relative;
+      height: 112px;
+      border-radius: 16px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .stat strong { display: block; font-size: 1.25rem; color: var(--accent); }
+
+    .reel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: cardFloat 9s ease-in-out infinite alternate;
+      transition: transform 0.5s ease;
+    }
+
+    .reel-card:hover img { transform: scale(1.14); }
+
+    .reel-card span {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+    }
+
+    /* البطاقات الزجاجية */
     .card {
       background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
-    h2 { font-size: 1.05rem; margin-bottom: 10px; }
-    .form-grid {
+
+    .stats {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    input, button {
-      padding: 10px;
-      border-radius: 10px;
+
+    .stat {
+      background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      font-size: 0.95rem;
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
     }
-    input { background: #0d1017; color: var(--text); width: 100%; }
-    button {
-      background: var(--accent);
-      color: #06210f;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
+
+    .stat .val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
     }
-    .habits { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .stat .lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* العادات */
+    .habits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
     .habit {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: #0d1017;
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 10px;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 12px;
       cursor: pointer;
     }
-    ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    li {
+
+    .habit input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* نموذج التمرين */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      background: rgba(7, 11, 9, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #05140a;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    /* سجل التمارين */
+    .log-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .log-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #0d1017;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
       padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 13px;
     }
-    .del {
-      background: #2b171b;
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
-      padding: 6px 10px;
-      font-size: 0.8rem;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
     }
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr 1fr; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 14px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    footer a {
+      color: #4ade80;
+      text-decoration: none;
+    }
+
+    @keyframes gymPanZoom {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.1) translate3d(-1.5%, -2%, 0); }
+    }
+
+    @keyframes cardFloat {
+      0% { transform: scale(1.03) translateY(0); }
+      100% { transform: scale(1.12) translateY(-5px); }
+    }
+
+    @media (max-width: 480px) {
+      .habits, .gym-reel { grid-template-columns: 1fr; }
+      .reel-card { height: 96px; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="gym-motion-bg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80" alt="" />
+  </div>
+  <div class="gym-vignette" aria-hidden="true"></div>
+
+  <main class="container">
     <header>
-      <div>
+      <div class="brand">
         <h1>Gym-app</h1>
-        <small style="color: var(--muted);">AMINE HAMDOUCHE — نسخة تجريبية (MVP)</small>
+        <p>AMINE HAMDOUCHE — نسخة مطورة (MVP)</p>
       </div>
-      <span class="pill">Offline Ready</span>
+      <span class="badge">Offline Ready</span>
     </header>
 
+    <section class="gym-reel" aria-label="صور متحركة للتمارين">
+      <div class="reel-card">
+        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80" alt="Squat" loading="lazy" />
+        <span>Squat • قوة وأرجل</span>
+      </div>
+      <div class="reel-card">
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80" alt="Free Weights" loading="lazy" />
+        <span>أوزان حرة • تضخيم</span>
+      </div>
+      <div class="reel-card">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80" alt="Conditioning" loading="lazy" />
+        <span>لياقة وتحمل</span>
+      </div>
+    </section>
+
     <section class="stats">
-      <div class="stat"><strong id="totalSessions">0</strong><span style="color: var(--muted); font-size: 0.85rem;">جلسات</span></div>
-      <div class="stat"><strong id="maxWeight">0 kg</strong><span style="color: var(--muted); font-size: 0.85rem;">أعلى وزن</span></div>
-      <div class="stat"><strong id="habitsCount">0/3</strong><span style="color: var(--muted); font-size: 0.85rem;">عادات اليوم</span></div>
+      <div class="stat">
+        <div class="val" id="stat-habits">0/3</div>
+        <div class="lbl">عادات اليوم</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="stat-max">0 kg</div>
+        <div class="lbl">أعلى وزن</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="stat-sessions">0</div>
+        <div class="lbl">جلسات</div>
+      </div>
     </section>
 
     <section class="card">
       <h2>عادات اليوم</h2>
       <div class="habits">
-        <label class="habit"><input type="checkbox" data-habit="water" /> شرب الماء</label>
-        <label class="habit"><input type="checkbox" data-habit="sleep" /> نوم 7+ ساعات</label>
-        <label class="habit"><input type="checkbox" data-habit="nutrition" /> تغذية نظيفة</label>
+        <label class="habit">
+          <span>شرب الماء</span>
+          <input type="checkbox" data-habit="water" />
+        </label>
+        <label class="habit">
+          <span>نوم +7 ساعات</span>
+          <input type="checkbox" data-habit="sleep" />
+        </label>
+        <label class="habit">
+          <span>تغذية نظيفة</span>
+          <input type="checkbox" data-habit="food" />
+        </label>
       </div>
     </section>
 
     <section class="card">
       <h2>تسجيل تمرين</h2>
-      <form id="workoutForm">
+      <form id="workout-form">
         <div class="form-grid">
           <input type="text" id="exercise" placeholder="اسم التمرين (مثلاً Squat)" required />
           <input type="number" id="weight" placeholder="الوزن (kg)" min="0" step="0.5" required />
-          <input type="number" id="reps" placeholder="التكرارات" min="1" required />
-          <input type="number" id="sets" placeholder="الجولات" min="1" value="3" required />
+          <input type="number" id="sets" placeholder="المجموعات" value="3" min="1" required />
+          <input type="number" id="reps" placeholder="التكرارات" value="10" min="1" required />
         </div>
-        <button type="submit" style="width: 100%;">حفظ التمرين</button>
+        <button type="submit" class="btn">حفظ التمرين</button>
       </form>
     </section>
 
     <section class="card">
       <h2>سجل التمارين</h2>
-      <ul id="workoutList"></ul>
+      <div id="log-list" class="log-list"></div>
     </section>
-  </div>
+
+    <footer>
+      AMINE HAMDOUCHE — تسكربوت، الجزائر ·
+      <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>
+    </footer>
+  </main>
 
   <script>
-    const STORAGE_KEY = "gym_app_mvp_v1";
-    const today = new Date().toISOString().slice(0, 10);
+    const HABITS_KEY = 'gym_app_habits_v1';
+    const LOGS_KEY = 'gym_app_logs_v1';
 
-    const defaultState = {
-      workouts: [],
-      habitsByDate: { [today]: { water: false, sleep: false, nutrition: false } }
-    };
+    let habits = JSON.parse(localStorage.getItem(HABITS_KEY) || '{}');
+    let logs = JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultState;
-    if (!state.habitsByDate[today]) {
-      state.habitsByDate[today] = { water: false, sleep: false, nutrition: false };
-    }
-
-    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-
-    const workoutForm = document.getElementById("workoutForm");
-    const workoutList = document.getElementById("workoutList");
-    const totalSessionsEl = document.getElementById("totalSessions");
-    const maxWeightEl = document.getElementById("maxWeight");
-    const habitsCountEl = document.getElementById("habitsCount");
+    const statHabits = document.getElementById('stat-habits');
+    const statMax = document.getElementById('stat-max');
+    const statSessions = document.getElementById('stat-sessions');
+    const logList = document.getElementById('log-list');
+    const form = document.getElementById('workout-form');
 
     function render() {
-      const workouts = state.workouts;
-      totalSessionsEl.textContent = workouts.length;
-      const maxW = workouts.reduce((m, w) => Math.max(m, Number(w.weight) || 0), 0);
-      maxWeightEl.textContent = `${maxW} kg`;
+      const done = Object.values(habits).filter(Boolean).length;
+      statHabits.textContent = `${done}/3`;
 
-      const todayHabits = state.habitsByDate[today];
-      const done = Object.values(todayHabits).filter(Boolean).length;
-      habitsCountEl.textContent = `${done}/3`;
+      const maxWeight = logs.reduce((m, item) => Math.max(m, Number(item.weight) || 0), 0);
+      statMax.textContent = `${maxWeight} kg`;
+      statSessions.textContent = logs.length;
 
-      document.querySelectorAll("[data-habit]").forEach((cb) => {
-        cb.checked = Boolean(todayHabits[cb.dataset.habit]);
+      document.querySelectorAll('[data-habit]').forEach((cb) => {
+        cb.checked = !!habits[cb.dataset.habit];
       });
 
-      workoutList.innerHTML = workouts.length
-        ? workouts.map((w) => `
-            <li>
-              <div>
-                <strong>${w.exercise}</strong>
-                <div style="color: var(--muted); font-size: 0.82rem;">
-                  ${w.weight} kg × ${w.reps} تكرار × ${w.sets} جولات · ${w.date}
-                </div>
-              </div>
-              <button class="del" onclick="removeWorkout('${w.id}')">حذف</button>
-            </li>
-          `).join("")
-        : `<li style="color: var(--muted); justify-content: center;">لا توجد تمارين مسجلة بعد.</li>`;
+      if (!logs.length) {
+        logList.innerHTML = '<div class="empty">لا توجد تمارين مسجلة بعد.</div>';
+        return;
+      }
+
+      logList.innerHTML = logs.map((item, i) => `
+        <div class="log-item">
+          <div>
+            <strong>${item.exercise}</strong>
+            <div style="color:#9fb0a5;font-size:12px;">${item.weight} kg × ${item.sets} مجموعات × ${item.reps} تكرار</div>
+          </div>
+          <button class="del-btn" onclick="deleteLog(${i})">حذف</button>
+        </div>
+      `).join('');
     }
 
-    window.removeWorkout = (id) => {
-      state.workouts = state.workouts.filter((w) => w.id !== id);
-      save();
-      render();
-    };
-
-    workoutForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const item = {
-        id: String(Date.now()),
-        exercise: document.getElementById("exercise").value.trim(),
-        weight: Number(document.getElementById("weight").value),
-        reps: Number(document.getElementById("reps").value),
-        sets: Number(document.getElementById("sets").value),
-        date: today
-      };
-      if (!item.exercise) return;
-      state.workouts.unshift(item);
-      save();
-      render();
-      workoutForm.reset();
-      document.getElementById("sets").value = 3;
-    });
-
-    document.querySelectorAll("[data-habit]").forEach((cb) => {
-      cb.addEventListener("change", () => {
-        state.habitsByDate[today][cb.dataset.habit] = cb.checked;
-        save();
+    document.querySelectorAll('[data-habit]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        habits[cb.dataset.habit] = cb.checked;
+        localStorage.setItem(HABITS_KEY, JSON.stringify(habits));
         render();
       });
     });
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      logs.unshift({
+        exercise: document.getElementById('exercise').value.trim(),
+        weight: document.getElementById('weight').value,
+        sets: document.getElementById('sets').value,
+        reps: document.getElementById('reps').value
+      });
+      localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
+      form.reset();
+      document.getElementById('sets').value = 3;
+      document.getElementById('reps').value = 10;
+      render();
+    });
+
+    window.deleteLog = (index) => {
+      logs.splice(index, 1);
+      localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
+      render();
+    };
 
     render();
   </script>

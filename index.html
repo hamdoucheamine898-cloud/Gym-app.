@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gym-app | الرئيسية</title>
+<title>Gym-app | التمرين — AMINE HAMDOUCHE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;800&display=swap">
 <style>
@@ -31,6 +31,8 @@ h2{margin:0;font-size:17px}
 h3{margin:8px 0 0;font-size:14px}
 p{margin:0;font-size:14px;line-height:1.9}
 small{font-size:12px;opacity:.85}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.brand-tag{font-size:12px;font-weight:700;opacity:.9}
 .title{margin:0;font-size:34px;line-height:1.5;background:linear-gradient(90deg,#FFD23F,#FF9CCB,#C4B5FD,#67E8F9,#86EFAC,#FFD23F) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rain 5s linear infinite}
 .bars{width:100%;height:auto;animation:lift 2.2s ease-in-out infinite}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -60,24 +62,100 @@ output{display:block;text-align:center;font-weight:800;font-size:16px;line-heigh
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <main>
-<strong style="font-size:18px;font-weight:800">Gym-app</strong>
-<section class="glass card">
-<h1 class="title">كل تكرار محسوب.</h1>
-<p>سجّل تمرينك، التزم بعاداتك، وشاهد قوتك تكبر أسبوعاً بعد أسبوع.</p>
-<svg class="bars" viewBox="0 0 320 80" aria-hidden="true"><rect x="4" y="37" width="312" height="6" rx="3" fill="#fff"/><rect x="62" y="18.0" width="13" height="44" rx="4" fill="#fff"/><rect x="245" y="18.0" width="13" height="44" rx="4" fill="#fff"/><rect x="46" y="9.0" width="13" height="62" rx="4" fill="#FFD23F"/><rect x="261" y="9.0" width="13" height="62" rx="4" fill="#FFD23F"/><rect x="30" y="3.0" width="13" height="74" rx="4" fill="#FF5A5F"/><rect x="277" y="3.0" width="13" height="74" rx="4" fill="#FF5A5F"/></svg>
-<a class="btn" id="book" href="#">احجز نسختك الآن</a>
-<a class="btn" href="app.html">جرّب النسخة التجريبية</a>
+<div class="head-row">
+  <h1>تمرين اليوم</h1>
+  <span class="brand-tag">AMINE HAMDOUCHE</span>
+</div>
+<section class="glass card" style="flex-direction:row;align-items:center;gap:16px">
+<div class="ring"><div><b id="max" style="font-size:30px">0</b><small>kg</small></div></div>
+<p><b>أعلى وزن</b><br><span id="info">0 جلسات. أضف أول تمرين ليبدأ تقدّمك.</span></p>
 </section>
-<section class="glass card"><h2>سجّل تمارينك</h2><p>الأوزان والجولات والتكرارات</p></section><section class="glass card"><h2>تابع عاداتك</h2><p>الماء والنوم والتغذية</p></section><section class="glass card"><h2>احسب احتياجك</h2><p>السعرات والبروتين وكتلة الجسم</p></section>
-<p style="text-align:center">من تطوير AMINE HAMDOUCHE</p>
+<section class="glass card"><h2>عادات اليوم · <span id="done" dir="ltr">0/3</span></h2>
+<div class="grid grid3">
+<label class="habit"><input type="checkbox">شرب الماء</label>
+<label class="habit"><input type="checkbox">نوم +7 س</label>
+<label class="habit"><input type="checkbox">أكل نظيف</label>
+</div></section>
+<form id="f" class="glass card"><h2>تسجيل تمرين</h2>
+<input id="ex" required placeholder="اسم التمرين، مثلاً Squat" aria-label="اسم التمرين">
+<div class="grid grid3">
+<input id="w" type="number" inputmode="decimal" min="0" step="any" placeholder="الوزن kg" aria-label="الوزن">
+<input id="s" type="number" inputmode="numeric" min="1" step="1" value="3" placeholder="الجولات" aria-label="الجولات" required>
+<input id="r" type="number" inputmode="numeric" min="1" step="1" placeholder="التكرارات" aria-label="التكرارات" required>
+</div>
+<button class="btn" type="submit">حفظ التمرين</button>
+<ul id="list" class="log"></ul>
+</form>
+<section class="glass card"><h2>مكتبة التمارين</h2>
+<input id="q" type="search" placeholder="ابحث عن تمرين" aria-label="ابحث عن تمرين">
+<div class="grp"><h3>الصدر</h3><div class="chips"><button type="button" class="chip exb">ضغط بنش Bench Press</button><button type="button" class="chip exb">ضغط بنش مائل Incline Press</button><button type="button" class="chip exb">ضغط دمبل Dumbbell Press</button><button type="button" class="chip exb">تفتيح دمبل Dumbbell Fly</button><button type="button" class="chip exb">ضغط آلة Chest Press</button><button type="button" class="chip exb">عكس الضغط Dips</button><button type="button" class="chip exb">كابل كروس اوفر Cable Crossover</button><button type="button" class="chip exb">ضغطة ضيقة Close-grip Push-up</button></div></div><div class="grp"><h3>الظهر</h3><div class="chips"><button type="button" class="chip exb">سحب علوي Lat Pulldown</button><button type="button" class="chip exb">عقلة Pull-up</button><button type="button" class="chip exb">تجديف بار Barbell Row</button><button type="button" class="chip exb">تجديف دمبل One-arm Row</button><button type="button" class="chip exb">تجديف كابل Seated Cable Row</button><button type="button" class="chip exb">ديدلفت Deadlift</button><button type="button" class="chip exb">تجديف T-Bar</button><button type="button" class="chip exb">بوليوفر Pullover</button></div></div><div class="grp"><h3>الأرجل</h3><div class="chips"><button type="button" class="chip exb">سكوات Squat</button><button type="button" class="chip exb">سكوات أمامي Front Squat</button><button type="button" class="chip exb">ضغط أرجل Leg Press</button><button type="button" class="chip exb">مد ركبة Leg Extension</button><button type="button" class="chip exb">ثني ركبة Leg Curl</button><button type="button" class="chip exb">رومانيان ديدلفت Romanian Deadlift</button><button type="button" class="chip exb">لانجز Lunges</button><button type="button" class="chip exb">عجل واقف Standing Calf Raise</button><button type="button" class="chip exb">هيب ثراست Hip Thrust</button><button type="button" class="chip exb">بلغاري سبليت سكوات Bulgarian Split Squat</button></div></div><div class="grp"><h3>الكتف</h3><div class="chips"><button type="button" class="chip exb">ضغط كتف Overhead Press</button><button type="button" class="chip exb">رفرفة جانبية Lateral Raise</button><button type="button" class="chip exb">رفرفة أمامية Front Raise</button><button type="button" class="chip exb">رفرفة خلفية Rear Delt Fly</button><button type="button" class="chip exb">شرغ Shrug</button><button type="button" class="chip exb">فيس بول Face Pull</button><button type="button" class="chip exb">ارنولد برس Arnold Press</button></div></div><div class="grp"><h3>الذراعان</h3><div class="chips"><button type="button" class="chip exb">بايسبس بار Barbell Curl</button><button type="button" class="chip exb">بايسبس دمبل Dumbbell Curl</button><button type="button" class="chip exb">مطرقة Hammer Curl</button><button type="button" class="chip exb">تراي كابس Triceps Pushdown</button><button type="button" class="chip exb">تراي فرنسي Skull Crusher</button><button type="button" class="chip exb">كيك باك Triceps Kickback</button><button type="button" class="chip exb">بريتشر كيرل Preacher Curl</button></div></div><div class="grp"><h3>البطن</h3><div class="chips"><button type="button" class="chip exb">كرنش Crunch</button><button type="button" class="chip exb">بلانك Plank</button><button type="button" class="chip exb">رفع ساقين Leg Raise</button><button type="button" class="chip exb">روسيان تويست Russian Twist</button><button type="button" class="chip exb">عجلة البطن Ab Wheel</button><button type="button" class="chip exb">كرنش كابل Cable Crunch</button></div></div><div class="grp"><h3>الكارديو</h3><div class="chips"><button type="button" class="chip exb">جري Running</button><button type="button" class="chip exb">دراجة ثابتة Stationary Bike</button><button type="button" class="chip exb">مشي مائل Incline Walk</button><button type="button" class="chip exb">قفز حبل Jump Rope</button><button type="button" class="chip exb">تجديف Rowing Machine</button><button type="button" class="chip exb">بيربي Burpees</button></div></div>
+<small>اضغط تمريناً لتعبئة اسمه تلقائياً.</small>
+</section>
 
 </main>
-<nav class="glass tabs" aria-label="التنقل"><a href="index.html" class="on">الرئيسية</a><a href="app.html">التمرين</a><a href="tools.html">الأدوات</a></nav>
+<nav id="gym-nav" class="glass tabs" aria-label="التنقل">
+  <a data-url="https://gym-promo.vercel.app/" href="https://gym-promo.vercel.app/">الرئيسية</a>
+  <a data-url="https://hamdoucheamine898-cloud.github.io/Gym-app./" href="https://hamdoucheamine898-cloud.github.io/Gym-app./" class="on">التمرين</a>
+  <a data-url="https://gym-tools-xi.vercel.app/" href="https://gym-tools-xi.vercel.app/">الأدوات</a>
+</nav>
 <script>
 
-// ضع رابط الحجز هنا بين العلامتين
-const BOOK_URL='';
-if(BOOK_URL)document.getElementById('book').href=BOOK_URL;
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('تعذّر الحفظ في هذا المتصفح');return false}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+
+// العادات اليومية
+const boxes=[...document.querySelectorAll('.habit input')];
+const hk='habits:'+today();
+const hv=load(hk,[false,false,false]);
+function count(){$('done').textContent=boxes.filter(b=>b.checked).length+'/3'}
+boxes.forEach((b,i)=>{b.checked=!!hv[i];b.addEventListener('change',()=>{hv[i]=b.checked;save(hk,hv);count()})});
+
+// سجل التمارين
+let log=load('workouts_v2',load('workouts',[]));
+function draw(){
+  $('max').textContent=log.reduce((m,x)=>Math.max(m,x.w),0);
+  $('info').textContent=log.length?(new Set(log.map(x=>x.d)).size+' يوم تمرين · '+log.length+' تمرين مسجّل'):'0 جلسات. أضف أول تمرين ليبدأ تقدّمك.';
+  const ul=$('list');ul.textContent='';
+  log.slice(-5).reverse().forEach(x=>{
+    const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('button');
+    t.textContent=x.n+' · '+x.w+'kg · '+x.s+'×'+x.r;
+    b.type='button';b.textContent='حذف';
+    b.addEventListener('click',()=>{if(confirm('حذف هذا التمرين؟')){log=log.filter(y=>y.id!==x.id);save('workouts_v2',log);draw()}});
+    li.append(t,b);ul.append(li);
+  });
+}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('ex').value.trim(),w=parseFloat($('w').value)||0,s=parseInt($('s').value,10),r=parseInt($('r').value,10);
+  if(!n||!(s>0)||!(r>0))return alert('أكمل اسم التمرين والجولات والتكرارات');
+  log.push({id:Date.now(),n:n,w:w,s:s,r:r,d:today()});
+  if(save('workouts_v2',log)){$('ex').value='';$('w').value='';draw()}
+});
+
+// مكتبة التمارين: تعبئة واختيار
+document.querySelectorAll('.exb').forEach(b=>b.addEventListener('click',()=>{
+  $('ex').value=b.textContent;$('ex').scrollIntoView({behavior:'smooth',block:'center'});
+}));
+$('q').addEventListener('input',()=>{
+  const t=$('q').value.trim().toLowerCase();
+  document.querySelectorAll('.grp').forEach(g=>{
+    let any=false;
+    g.querySelectorAll('.exb').forEach(b=>{const ok=b.textContent.toLowerCase().includes(t);b.hidden=!ok;if(ok)any=true});
+    g.hidden=!any;
+  });
+});
+count();draw();
+
+// فرض التنقل المباشر بين النطاقات
+document.querySelectorAll('#gym-nav a[data-url]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.location.assign(a.dataset.url);
+  },true);
+});
 
 </script>
 </body>

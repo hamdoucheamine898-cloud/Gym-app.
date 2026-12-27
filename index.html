@@ -3,222 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym-app — MVP v2 | AMINE HAMDOUCHE</title>
+  <title>Gym-app — App</title>
   <style>
-    :root {
-      --bg: #070b08;
-      --card: rgba(18, 28, 21, 0.74);
-      --border: rgba(52, 211, 153, 0.24);
-      --accent: #22c55e;
-      --text: #f3f6f4;
-      --muted: #9fb0a5;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    :root { --glass: rgba(18, 12, 34, 0.72); --border: rgba(255,255,255,0.16); --text: #fff; --muted: #d8cbe8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
     body {
-      min-height: 100vh;
+      min-height: 100vh; color: var(--text); padding: 18px 14px 92px;
       background:
-        radial-gradient(circle at 15% 15%, rgba(34, 197, 94, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.14), transparent 50%),
-        var(--bg);
-      color: var(--text);
-      padding: 18px 16px 60px;
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.5), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.4), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(249, 115, 22, 0.4), transparent 50%),
+        #120824;
     }
-    .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
-    .top-nav {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      background: var(--card); border: 1px solid var(--border);
-      backdrop-filter: blur(14px); border-radius: 16px; padding: 10px;
+    .wrap { max-width: 460px; margin: 0 auto; display: grid; gap: 12px; }
+    .card { background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(16px); border-radius: 22px; padding: 16px; display: grid; gap: 10px; }
+    .center { text-align: center; }
+    .ring { width: 110px; height: 110px; margin: 6px auto; border-radius: 50%; border: 5px solid #ec4899; display: grid; place-items: center; font-size: 32px; font-weight: 900; background: rgba(10,6,22,0.6); }
+    .habits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .h-btn { padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .h-btn.on { background: linear-gradient(90deg, #ec4899, #f97316); border-color: transparent; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input, button.main { padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: rgba(10,6,22,0.75); color: #fff; font-size: 14px; }
+    button.main { background: linear-gradient(90deg, #8b5cf6, #ec4899); border: none; font-weight: 800; cursor: pointer; }
+    .log { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+    .bottom-nav {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: min(460px, calc(100% - 20px)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(18, 10, 36, 0.88); border: 1px solid var(--border); backdrop-filter: blur(18px);
+      border-radius: 18px; padding: 8px;
     }
-    .nav-link {
-      flex: 1; min-width: 95px; text-align: center; text-decoration: none;
-      padding: 10px 12px; border-radius: 12px; font-weight: 700; font-size: 14px;
-      color: var(--text); background: rgba(255,255,255,0.04); border: 1px solid transparent;
-    }
-    .nav-link.active {
-      background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.35);
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      backdrop-filter: blur(14px); border-radius: 20px; padding: 20px; display: grid; gap: 14px;
-    }
-    .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .badge {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-    h1 { font-size: 28px; }
-    h2 { font-size: 18px; color: #dcfce7; }
-    .sub { color: var(--muted); font-size: 14px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .stat {
-      background: rgba(8, 14, 10, 0.72); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px 10px; text-align: center;
-    }
-    .stat strong { display: block; font-size: 22px; color: #86efac; }
-    .stat span { font-size: 12px; color: var(--muted); }
-    .habits { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-    .habit-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(8, 14, 10, 0.72); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 14px; cursor: pointer; font-weight: 600;
-    }
-    .habit-item input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
-    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    input, button {
-      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: rgba(8, 14, 10, 0.85); color: var(--text); font-size: 15px; outline: none;
-    }
-    input:focus { border-color: var(--accent); }
-    button { background: var(--accent); color: #052e16; font-weight: 800; border: none; cursor: pointer; }
-    .log-list { display: grid; gap: 8px; }
-    .log-item {
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(8, 14, 10, 0.7); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px; font-size: 14px;
-    }
-    .del-btn {
-      background: rgba(239, 68, 68, 0.18); color: #fca5a5;
-      padding: 6px 10px; border-radius: 8px; font-size: 12px; border: 1px solid rgba(239, 68, 68, 0.3);
-    }
-    .empty { color: var(--muted); text-align: center; padding: 10px; font-size: 14px; }
-    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .nav-item { text-decoration: none; color: var(--muted); text-align: center; padding: 8px; border-radius: 12px; font-size: 13px; font-weight: 700; }
+    .nav-item.active { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <nav class="top-nav" aria-label="التنقل بين صفحات Gym-app">
-      <a class="nav-link" href="https://gym-promo.vercel.app">الرئيسية (Promo)</a>
-      <a class="nav-link active" href="https://hamdoucheamine898-cloud.github.io/Gym-app./">التطبيق (MVP)</a>
-      <a class="nav-link" href="https://gym-tools-xi.vercel.app">الأدوات (Tools)</a>
-    </nav>
-
-    <section class="card">
-      <div class="head">
-        <div>
-          <h1>Gym-app</h1>
-          <div class="sub">AMINE HAMDOUCHE — نسخة مطورة (MVP v2)</div>
-        </div>
-        <span class="badge">Offline Ready</span>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong id="habitsCount">0/3</strong><span>عادات اليوم</span></div>
-        <div class="stat"><strong id="maxWeight">0 kg</strong><span>أعلى وزن</span></div>
-        <div class="stat"><strong id="sessionsCount">0</strong><span>جلسات</span></div>
+    <section class="card center">
+      <h2>تمرين اليوم • AMINE HAMDOUCHE</h2>
+      <div class="ring" id="sec">0</div>
+      <div class="row">
+        <button class="main" onclick="toggleTimer()">ابدأ / أوقف</button>
+        <button class="h-btn" onclick="resetTimer()">تصفير</button>
       </div>
     </section>
 
     <section class="card">
-      <h2>عادات اليوم</h2>
       <div class="habits">
-        <label class="habit-item"><span>شرب الماء</span><input type="checkbox" id="hWater" /></label>
-        <label class="habit-item"><span>نوم 7+ ساعات</span><input type="checkbox" id="hSleep" /></label>
-        <label class="habit-item"><span>تغذية نظيفة</span><input type="checkbox" id="hFood" /></label>
+        <button class="h-btn" id="hb1" onclick="toggleH('hb1')">شرب الماء</button>
+        <button class="h-btn" id="hb2" onclick="toggleH('hb2')">نوم 7+ ساعات</button>
+        <button class="h-btn" id="hb3" onclick="toggleH('hb3')">تغذية نظيفة</button>
       </div>
     </section>
 
     <section class="card">
-      <h2>تسجيل تمرين</h2>
-      <form id="workoutForm" style="display:grid;gap:10px">
+      <form id="wf" style="display:grid;gap:8px">
         <div class="row">
-          <input id="exName" type="text" placeholder="اسم التمرين (مثلاً Squat)" required />
-          <input id="exWeight" type="number" step="0.5" placeholder="الوزن (kg)" required />
+          <input id="ex" placeholder="التمرين (Squat)" required />
+          <input id="kg" type="number" placeholder="الوزن (kg)" required />
         </div>
-        <div class="row">
-          <input id="exSets" type="number" value="3" placeholder="الجولات" required />
-          <input id="exReps" type="number" placeholder="التكرارات" required />
-        </div>
-        <button type="submit">حفظ التمرين</button>
+        <button class="main" type="submit">تسجيل تمرين</button>
       </form>
+      <div class="log" id="logs"></div>
     </section>
-
-    <section class="card">
-      <h2>سجل التمارين</h2>
-      <div class="log-list" id="logList"></div>
-    </section>
-
-    <footer>تطوير وإشراف: <strong>AMINE HAMDOUCHE</strong> • Gym-app MVP v2</footer>
   </main>
 
+  <nav class="bottom-nav">
+    <a class="nav-item" href="https://gym-promo.vercel.app">الرئيسية</a>
+    <a class="nav-item active" href="https://hamdoucheamine898-cloud.github.io/Gym-app./">التطبيق</a>
+    <a class="nav-item" href="https://gym-tools-xi.vercel.app">الأدوات</a>
+  </nav>
+
   <script>
-    const HABIT_KEY = 'gym_mvp_habits_v2';
-    const LOG_KEY = 'gym_mvp_logs_v2';
-    const habitIds = ['hWater', 'hSleep', 'hFood'];
-
-    function loadHabits() {
-      const saved = JSON.parse(localStorage.getItem(HABIT_KEY) || '{}');
-      habitIds.forEach(id => {
-        const el = document.getElementById(id);
-        el.checked = Boolean(saved[id]);
-        el.addEventListener('change', saveHabits);
-      });
-      updateHabitCount();
+    let t = 0, iv = null;
+    function toggleTimer() {
+      if (iv) { clearInterval(iv); iv = null; return; }
+      iv = setInterval(() => { t++; document.getElementById('sec').textContent = t; }, 1000);
     }
-
-    function saveHabits() {
-      const data = {};
-      habitIds.forEach(id => data[id] = document.getElementById(id).checked);
-      localStorage.setItem(HABIT_KEY, JSON.stringify(data));
-      updateHabitCount();
+    function resetTimer() { clearInterval(iv); iv = null; t = 0; document.getElementById('sec').textContent = 0; }
+    function toggleH(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('on');
+      localStorage.setItem(id, el.classList.contains('on'));
     }
-
-    function updateHabitCount() {
-      const done = habitIds.filter(id => document.getElementById(id).checked).length;
-      document.getElementById('habitsCount').textContent = `${done}/3`;
-    }
-
-    function getLogs() {
-      return JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
-    }
-
+    ['hb1','hb2','hb3'].forEach(id => { if (localStorage.getItem(id) === 'true') document.getElementById(id).classList.add('on'); });
+    const logs = JSON.parse(localStorage.getItem('gym_logs_v3') || '[]');
     function renderLogs() {
-      const logs = getLogs();
-      const list = document.getElementById('logList');
-      list.innerHTML = '';
-
-      document.getElementById('sessionsCount').textContent = logs.length;
-      const maxW = logs.length ? Math.max(...logs.map(l => Number(l.weight) || 0)) : 0;
-      document.getElementById('maxWeight').textContent = `${maxW} kg`;
-
-      if (!logs.length) {
-        list.innerHTML = '<div class="empty">لا توجد تمارين مسجلة بعد.</div>';
-        return;
-      }
-
-      logs.slice().reverse().forEach((item, idx) => {
-        const realIndex = logs.length - 1 - idx;
-        const row = document.createElement('div');
-        row.className = 'log-item';
-        row.innerHTML = `
-          <div><strong>${item.name}</strong> — ${item.weight} kg • ${item.sets}×${item.reps}</div>
-          <button class="del-btn" type="button" onclick="deleteLog(${realIndex})">حذف</button>
-        `;
-        list.appendChild(row);
-      });
+      document.getElementById('logs').innerHTML = logs.slice().reverse().map(x => `<div>• ${x.ex} — ${x.kg} kg</div>`).join('');
     }
-
-    function deleteLog(index) {
-      const logs = getLogs();
-      logs.splice(index, 1);
-      localStorage.setItem(LOG_KEY, JSON.stringify(logs));
-      renderLogs();
-    }
-
-    document.getElementById('workoutForm').addEventListener('submit', e => {
+    document.getElementById('wf').addEventListener('submit', e => {
       e.preventDefault();
-      const name = document.getElementById('exName').value.trim();
-      const weight = parseFloat(document.getElementById('exWeight').value);
-      const sets = parseInt(document.getElementById('exSets').value, 10) || 1;
-      const reps = parseInt(document.getElementById('exReps').value, 10) || 1;
-      if (!name || isNaN(weight)) return;
-      const logs = getLogs();
-      logs.push({ name, weight, sets, reps, date: new Date().toISOString() });
-      localStorage.setItem(LOG_KEY, JSON.stringify(logs));
-      e.target.reset();
-      document.getElementById('exSets').value = 3;
-      renderLogs();
+      logs.push({ ex: ex.value.trim(), kg: kg.value });
+      localStorage.setItem('gym_logs_v3', JSON.stringify(logs));
+      renderLogs(); e.target.reset();
     });
-
-    loadHabits();
     renderLogs();
   </script>
 </body>
